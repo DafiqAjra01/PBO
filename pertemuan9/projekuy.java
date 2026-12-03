@@ -1,4 +1,4 @@
-package pertemuan9asli;
+package pertemuan9;
 
 import java.util.Scanner;
 

@@ -1,4 +1,4 @@
-package pertemuan9asli;
+package pertemuan9;
 
 public class MobileGame extends Game {
     @Override
