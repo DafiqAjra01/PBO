@@ -1,6 +1,6 @@
 # PBO - Pemrograman Berorientasi Objek
 
-**Nama :** Muhammad Dafiq Rabbani Azrz 
+**Nama :** Muhammad Dafiq Rabbani Azra
 **NIM :** 2025081242
 **Kelas :** PBO CROO1
 
