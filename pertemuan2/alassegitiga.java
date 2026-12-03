@@ -2,7 +2,7 @@ package Pertemuan2;
 
 import java.util.Scanner;
   
-public class ngojay2 {
+public class alassegitiga {
     
     public static void main(String[] args) {
         // RUMUS L = 0.5 X ALAS X SEGITIGA
