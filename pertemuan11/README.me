@@ -1,0 +1,297 @@
+# Latihan Pertemuan 11 – Exception Handling
+
+**Mata Kuliah:** Pemrograman Berorientasi Objek (PBO)
+
+## Soal 1 – Tebak Output (try, catch, finally)
+
+### Codingan
+
+```java
+public class Soal1 {
+    public static void main(String[] args) {
+        int[] angka = {10, 20, 30};
+
+        try {
+            System.out.println("A");
+            System.out.println(angka[3]);
+            System.out.println("B");
+
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("C");
+
+        } finally {
+            System.out.println("D");
+        }
+
+        System.out.println("E");
+    }
+}
+```
+
+### Output
+
+```text
+A
+C
+D
+E
+```
+
+### Penjelasan
+
+Huruf B tidak tercetak karena program mengalami `ArrayIndexOutOfBoundsException` saat mengakses `angka[3]`. Array tersebut hanya mempunyai indeks 0 sampai 2. Setelah terjadi error, program langsung menjalankan bagian `catch` yang mencetak C, kemudian `finally` mencetak D, dan terakhir mencetak E.
+
+---
+
+## Soal 2 – Identifikasi Jenis Exception
+
+### Codingan
+
+```java
+public class Soal2 {
+    public static void main(String[] args) {
+
+        // 1. ArithmeticException
+        try {
+            int a = 15 / 0;
+            System.out.println(a);
+        } catch (ArithmeticException e) {
+            System.out.println("1. " + e);
+        }
+
+        // 2. NullPointerException
+        try {
+            String nama = null;
+            nama = args.length > 0 ? args[0] : null;
+            System.out.println(nama.length());
+        } catch (NullPointerException e) {
+            System.out.println("2. " + e);
+        }
+
+        // 3. NumberFormatException
+        try {
+            int angka = Integer.parseInt("sepuluh");
+            System.out.println(angka);
+        } catch (NumberFormatException e) {
+            System.out.println("3. " + e);
+        }
+
+        // 4. ArrayIndexOutOfBoundsException
+        try {
+            int[] data = {1, 2};
+            System.out.println(data[5]);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("4. " + e);
+        }
+    }
+}
+```
+
+### Output
+
+Contoh output saat program dijalankan tanpa argumen:
+
+```text
+1. java.lang.ArithmeticException: / by zero
+2. java.lang.NullPointerException
+3. java.lang.NumberFormatException: For input string: "sepuluh"
+4. java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 2
+```
+
+Pesan detail exception dapat berbeda tergantung versi Java.
+
+### Penjelasan
+
+1. **ArithmeticException:** Terjadi karena pembagian angka dengan nol.
+2. **NullPointerException:** Terjadi karena variabel bernilai null tetapi digunakan untuk memanggil method.
+3. **NumberFormatException:** Terjadi karena teks "sepuluh" tidak dapat diubah menjadi angka.
+4. **ArrayIndexOutOfBoundsException:** Terjadi karena indeks array yang diakses melebihi batas.
+
+---
+
+## Soal 3 – Cari dan Perbaiki Bug (Debugging)
+
+### Dua Kesalahan pada Codingan Awal
+
+1. `catch (Exception e)` diletakkan sebelum `catch (InputMismatchException e)`, sehingga catch yang lebih spesifik tidak dapat dijalankan.
+2. Tidak ada `sc.nextLine()` untuk membuang input yang salah, sehingga program dapat terus mengalami error ketika mengulang input.
+
+### Codingan Perbaikan
+
+```java
+import java.util.Scanner;
+
+public class Soal3 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        while (true) {
+            try {
+                System.out.print("Masukkan umur: ");
+                int umur = sc.nextInt();
+
+                System.out.println("Umur: " + umur);
+                break;
+
+            } catch (Exception e) {
+                System.out.println("Harus berupa angka!");
+                sc.nextLine();
+            }
+        }
+
+        sc.close();
+    }
+}
+```
+
+### Contoh Output
+
+```text
+Masukkan umur: abc
+Harus berupa angka!
+Masukkan umur: 20
+Umur: 20
+```
+
+### Penjelasan
+
+Program meminta pengguna memasukkan umur berupa angka. Jika pengguna memasukkan huruf, program akan masuk ke bagian `catch` dan menampilkan pesan kesalahan. Setelah itu, `sc.nextLine()` membersihkan input yang salah agar pengguna bisa mencoba kembali.
+
+Perulangan berhenti ketika pengguna berhasil memasukkan angka.
+
+---
+
+## Soal 4 – Penggunaan throw dan throws
+
+### Codingan
+
+```java
+public class Soal4 {
+
+    public static void tarikSaldo(int saldo, int jumlah)
+            throws Exception {
+
+        if (jumlah <= 0) {
+            throw new Exception(
+                "Jumlah penarikan harus lebih dari 0"
+            );
+        }
+
+        if (jumlah > saldo) {
+            throw new Exception(
+                "Saldo tidak mencukupi"
+            );
+        }
+
+        System.out.println(
+            "Penarikan berhasil. Sisa saldo: "
+            + (saldo - jumlah)
+        );
+    }
+
+    public static void main(String[] args) {
+        try {
+            tarikSaldo(50000, 100000);
+
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+```
+
+### Output
+
+```text
+Saldo tidak mencukupi
+```
+
+### Penjelasan
+
+Program digunakan untuk melakukan penarikan saldo. Jika jumlah penarikan kurang dari atau sama dengan nol, program akan menampilkan pesan bahwa jumlah penarikan harus lebih dari nol.
+
+Jika jumlah penarikan lebih besar daripada saldo, program akan menampilkan pesan saldo tidak mencukupi.
+
+Pada contoh ini, saldo sebesar Rp50.000 sedangkan jumlah penarikan Rp100.000, sehingga penarikan gagal.
+
+`throw` digunakan untuk melempar exception, sedangkan `throws` digunakan untuk menyatakan bahwa method dapat menghasilkan exception.
+
+---
+
+## Soal 5 – Multi-catch + Loop + finally
+
+### Codingan
+
+```java
+import java.util.Scanner;
+
+public class Soal5 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        while (true) {
+            try {
+                System.out.print("Masukkan angka a: ");
+                int a = sc.nextInt();
+
+                System.out.print("Masukkan angka b: ");
+                int b = sc.nextInt();
+
+                int hasil = a / b;
+                System.out.println("Hasil pembagian: " + hasil);
+                break;
+
+            } catch (ArithmeticException e) {
+                System.out.println("Tidak bisa dibagi dengan nol!");
+
+            } catch (Exception e) {
+                System.out.println("Input harus berupa angka!");
+                sc.nextLine();
+
+            } finally {
+                System.out.println("--- Proses pengecekan selesai ---");
+            }
+        }
+
+        sc.close();
+    }
+}
+```
+
+### Contoh Output
+
+```text
+Masukkan angka a: abc
+Input harus berupa angka!
+--- Proses pengecekan selesai ---
+Masukkan angka a: 10
+Masukkan angka b: 0
+Tidak bisa dibagi dengan nol!
+--- Proses pengecekan selesai ---
+Masukkan angka a: 20
+Masukkan angka b: 4
+Hasil pembagian: 5
+--- Proses pengecekan selesai ---
+```
+
+### Penjelasan
+
+Program meminta pengguna memasukkan dua angka untuk dilakukan pembagian.
+
+Jika pengguna memasukkan huruf, program akan menangkap kesalahan melalui `catch (Exception e)`. Jika angka pembagi bernilai nol, program akan menangkap `ArithmeticException`.
+
+Perulangan `while (true)` digunakan agar pengguna dapat mengulang input sampai pembagian berhasil.
+
+Bagian `finally` tetap dijalankan setiap kali proses pengecekan selesai, baik terjadi error maupun tidak.
+
+---
+
+## Kesimpulan
+
+Dari latihan Pertemuan 11 ini, saya mempelajari cara menangani kesalahan pada program Java menggunakan Exception Handling.
+
+`try` digunakan untuk menjalankan kode yang berpotensi mengalami error, `catch` digunakan untuk menangani error, dan `finally` digunakan untuk menjalankan perintah akhir.
+
+Selain itu, saya juga mempelajari penggunaan `throw` dan `throws` untuk menangani kondisi tertentu pada program.
+
+Dengan Exception Handling, program dapat menangani kesalahan dengan lebih baik tanpa langsung berhenti ketika terjadi masalah yang sudah ditangani.
