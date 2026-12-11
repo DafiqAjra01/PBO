@@ -1,95 +1,121 @@
 
+
 import java.util.Scanner;
 
 class Game {
-    String judul, platform;
-    void tambah(String j, String p) {
-        judul = j;
-        platform = p;
+    private String judul;
+    private String platform;
+    private String status;
+
+    public Game(String judul, String platform) {
+        this.judul = judul;
+        this.platform = platform;
+        this.status = "Belum dimainkan";
     }
-    void tampil() {
-        System.out.println("\n=== DATA GAME ===");
-        System.out.println("Judul    : " + judul);
-        System.out.println("Platform : " + platform);
-        System.out.println("Status   : Belum dimainkan");
+
+    public String getJudul() {
+        return judul;
+    }
+
+    // return false kalau kode tidak valid
+    public boolean ubahStatus(int kode) {
+        switch (kode) {
+            case 1: status = "Belum dimainkan"; return true;
+            case 2: status = "Sedang dimainkan"; return true;
+            case 3: status = "Selesai dimainkan"; return true;
+            default: return false;
+        }
+    }
+
+    public void tampil() {
+        System.out.println(judul + " | " + platform + " | " + status);
     }
 }
 
 public class projek {
-    public static void main(String[] args) {
-        Scanner input = new Scanner(System.in);
-        Game game = new Game();
-        int pilih;
-        boolean ada = false;
+    static Scanner input = new Scanner(System.in);
+    static Game[] koleksi = new Game[20];
+    static int jumlah = 0;
 
+    public static void main(String[] args) {
+        int pilihan;
         do {
             System.out.println("\n=== KOLEKSI GAME PRIBADI ===");
-            System.out.println("1. Tambah Game\n2. Lihat Game\n0. Keluar");
+            System.out.println("1 Tambah | 2 Lihat | 3 Ubah status | 0 Keluar");
             System.out.print("Pilihan: ");
-            pilih = input.nextInt();
-            input.nextLine();
+            pilihan = bacaAngka();
 
-            if (pilih == 1) {
-                System.out.print("Judul Game: ");
-                String j = input.nextLine();
-                System.out.print("Platform: ");
-                String p = input.nextLine();
-                game.tambah(j, p);
-                ada = true;
-                System.out.println("Game berhasil ditambahkan!");
-            } else if (pilih == 2) {
-                if (ada) game.tampil();
-                else System.out.println("Koleksi masih kosong.");
-            } else if (pilih == 0) {
-                System.out.println("Program selesai.");
+            switch (pilihan) {
+                case 1: tambahGame(); break;
+                case 2: lihatKoleksi(); break;
+                case 3: ubahStatus(); break;
+                case 0: System.out.println("Program selesai."); break;
+                default: System.out.println("Pilihan tidak valid.");
             }
-        } while (pilih != 0);
+        } while (pilihan != 0);
         input.close();
     }
+
+    // baca satu baris, ubah ke angka; -1 kalau bukan angka
+    static int bacaAngka() {
+        try {
+            return Integer.parseInt(input.nextLine().trim());
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
+    static void tambahGame() {
+        if (jumlah == koleksi.length) {
+            System.out.println("Koleksi penuh, maksimal 20 game.");
+            return;
+        }
+        System.out.print("Judul game: ");
+        String judul = input.nextLine().trim();
+        System.out.print("Platform: ");
+        String platform = input.nextLine().trim();
+
+        if (judul.isEmpty() || platform.isEmpty()) {
+            System.out.println("Judul dan platform wajib diisi.");
+            return;
+        }
+        koleksi[jumlah++] = new Game(judul, platform);
+        System.out.println("Game berhasil ditambahkan.");
+    }
+
+    static void lihatKoleksi() {
+        if (jumlah == 0) {
+            System.out.println("Koleksi masih kosong.");
+            return;
+        }
+        System.out.println("\nDAFTAR KOLEKSI GAME");
+        for (int i = 0; i < jumlah; i++) {
+            System.out.print((i + 1) + ". ");
+            koleksi[i].tampil();
+        }
+        System.out.println("Total game: " + jumlah);
+    }
+
+    static void ubahStatus() {
+        if (jumlah == 0) {
+            System.out.println("Koleksi masih kosong.");
+            return;
+        }
+        for (int i = 0; i < jumlah; i++) {
+            System.out.println((i + 1) + ". " + koleksi[i].getJudul());
+        }
+        System.out.print("Nomor game: ");
+        int nomor = bacaAngka();
+        if (nomor < 1 || nomor > jumlah) {
+            System.out.println("Nomor game tidak valid.");
+            return;
+        }
+        System.out.println("1 Belum | 2 Sedang | 3 Selesai dimainkan");
+        System.out.print("Kode status: ");
+        if (koleksi[nomor - 1].ubahStatus(bacaAngka())) {
+            System.out.println("Status game berhasil diubah.");
+        } else {
+            System.out.println("Kode status tidak valid.");
+        }
+    }
 }
-
-
-
-// Mulai program
-
-// Membuat class Game untuk menyimpan data game
-
-// Menyiapkan variabel judul dan platform
-
-// Membuat method tambah untuk memasukkan data game
-
-// Membuat method tampil untuk menampilkan informasi game
-
-// Membuat objek Game dan Scanner untuk input pengguna
-
-// Menyiapkan variabel pilihan dan status keberadaan game
-
-// Menampilkan menu utama:
-// 1. Tambah Game
-// 2. Lihat Game
-// 0. Keluar
-
-// Meminta pengguna memilih menu
-
-// Jika memilih 1:
-// Meminta input judul dan platform game
-// Menyimpan data game
-// Menandai bahwa game sudah tersedia
-// Menampilkan pesan berhasil ditambahkan
-
-// Jika memilih 2:
-// Memeriksa apakah data game tersedia
-// Jika tersedia, tampilkan informasi game
-// Jika tidak, tampilkan koleksi masih kosong
-
-// Jika memilih 0:
-// Menampilkan pesan program selesai
-
-// Jika pilihan tidak sesuai:
-// Menampilkan pesan pilihan tidak valid
-
-// Mengulangi menu selama pilihan bukan 0
-
-// Menutup Scanner
-
-// Selesai

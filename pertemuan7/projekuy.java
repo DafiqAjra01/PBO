@@ -1,4 +1,5 @@
-package pert7setengah;
+package pertemuan7;
+
 import java.util.Scanner;
 
 class Game {
